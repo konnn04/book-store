@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('book', function (Blueprint $table) {
+        Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->string('author');
@@ -22,7 +22,8 @@ return new class extends Migration
             $table->string('cover_image')->nullable();
             $table->text('description')->nullable();
             $table->integer('stock_quantity')->default(0);
-            $table->foreignId('bookstore_id')->constrained('bookstore')->onDelete('cascade');
+            $table->integer('sales_count')->default(0);
+            $table->foreignId('bookstore_id')->constrained('bookstores')->onDelete('cascade');
             $table->timestamps();
         });
     }
@@ -32,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('book');
+        Schema::dropIfExists('books');
     }
 };

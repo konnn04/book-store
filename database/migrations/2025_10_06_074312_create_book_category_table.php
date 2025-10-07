@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('book_category', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('book_id')->constrained('book')->onDelete('cascade');
-            $table->foreignId('category_id')->constrained('category')->onDelete('cascade');
+            $table->foreignId('book_id')->constrained('books')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->timestamps();
 
             $table->unique(['book_id', 'category_id']);

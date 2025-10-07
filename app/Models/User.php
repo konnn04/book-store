@@ -18,8 +18,13 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
         'email',
+        'phone',
+        'avatar',
+        'role_id',
+        'email_verified_at',
         'password',
     ];
 
@@ -44,5 +49,51 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Relationships
+     */
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    public function bookstores()
+    {
+        return $this->hasMany(Bookstore::class, 'businessmantor_id');
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'customer_id');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Helper methods to check user role
+     */
+    public function isAdmin()
+    {
+        return $this->role && $this->role->name === 'Admin';
+    }
+
+    public function isBusinessMentor()
+    {
+        return $this->role && $this->role->name === 'Businessmantor';
+    }
+
+    public function isCustomer()
+    {
+        return $this->role && $this->role->name === 'Customer';
+    }
+
+    public function isGuest()
+    {
+        return $this->role && $this->role->name === 'Guest';
     }
 }

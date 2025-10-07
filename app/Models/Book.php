@@ -17,6 +17,7 @@ class Book extends Model
         'description',
         'stock_quantity',
         'bookstore_id',
+        'sales_count'
     ];
 
     public function bookstore()
@@ -40,4 +41,5 @@ class Book extends Model
     {
         return $this->belongsToMany(Category::class, 'book_category', 'book_id', 'category_id')->withTimestamps();
     }
+
 }
